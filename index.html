@@ -1,0 +1,1028 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="jobs4sho - South Africa's leading job search platform">
+    <meta name="keywords" content="jobs, South Africa, employment, career, work SA">
+    <title>jobs4sho - Find Jobs in South Africa</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        :root {
+            --primary: #FF6B35;
+            --secondary: #004E89;
+            --dark: #1A1A2E;
+            --light: #F8F9FA;
+            --accent: #00A896;
+            --warning: #FF9F1C;
+        }
+
+        body {
+            background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+            min-height: 100vh;
+            color: var(--dark);
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header */
+        header {
+            background: linear-gradient(135deg, var(--dark) 0%, var(--secondary) 100%);
+            color: white;
+            padding: 20px 0;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            text-decoration: none;
+            color: white;
+        }
+
+        .logo-icon {
+            background: var(--primary);
+            width: 50px;
+            height: 50px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.8rem;
+            box-shadow: 0 4px 12px rgba(255, 107, 53, 0.3);
+        }
+
+        .logo-text h1 {
+            font-size: 1.8rem;
+            font-weight: 800;
+        }
+
+        .logo-text p {
+            font-size: 0.9rem;
+            opacity: 0.9;
+        }
+
+        .search-container {
+            display: flex;
+            gap: 10px;
+            width: 50%;
+            position: relative;
+        }
+
+        .search-box {
+            flex: 1;
+            padding: 14px 20px;
+            border-radius: 50px;
+            border: none;
+            font-size: 1rem;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            padding-left: 50px;
+        }
+
+        .search-icon {
+            position: absolute;
+            left: 20px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #666;
+        }
+
+        .search-btn {
+            background: var(--primary);
+            color: white;
+            border: none;
+            border-radius: 50px;
+            padding: 0 30px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            box-shadow: 0 4px 15px rgba(255, 107, 53, 0.3);
+        }
+
+        .search-btn:hover {
+            background: #ff5a1f;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(255, 107, 53, 0.4);
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, var(--secondary) 0%, #0066B3 100%);
+            color: white;
+            padding: 60px 0;
+            text-align: center;
+            border-radius: 0 0 30px 30px;
+            margin-bottom: 40px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" preserveAspectRatio="none"><path d="M0,0 L100,0 L100,100 Z" fill="white" opacity="0.05"/></svg>');
+        }
+
+        .hero h2 {
+            font-size: 2.8rem;
+            margin-bottom: 15px;
+            font-weight: 800;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            max-width: 600px;
+            margin: 0 auto 30px;
+            opacity: 0.9;
+        }
+
+        .hero-stats {
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+            margin-top: 40px;
+        }
+
+        .stat {
+            text-align: center;
+        }
+
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--warning);
+            display: block;
+        }
+
+        .stat-label {
+            font-size: 0.9rem;
+            opacity: 0.9;
+        }
+
+        /* Filters */
+        .filters {
+            background: white;
+            padding: 25px;
+            border-radius: 20px;
+            margin: 30px 0;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+            align-items: flex-end;
+        }
+
+        .filter-group {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            flex: 1;
+            min-width: 200px;
+        }
+
+        .filter-group label {
+            font-weight: 600;
+            font-size: 0.9rem;
+            color: var(--dark);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .filter-select {
+            padding: 12px 15px;
+            border-radius: 12px;
+            border: 2px solid #e9ecef;
+            background: white;
+            font-size: 0.95rem;
+            transition: all 0.3s ease;
+        }
+
+        .filter-select:focus {
+            border-color: var(--primary);
+            outline: none;
+            box-shadow: 0 0 0 3px rgba(255, 107, 53, 0.1);
+        }
+
+        .sort-container {
+            display: flex;
+            gap: 10px;
+        }
+
+        .sort-btn {
+            padding: 12px 20px;
+            background: var(--secondary);
+            color: white;
+            border: none;
+            border-radius: 12px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .sort-btn.active {
+            background: var(--primary);
+            box-shadow: 0 4px 15px rgba(255, 107, 53, 0.3);
+        }
+
+        .sort-btn:hover:not(.active) {
+            background: #0066B3;
+            transform: translateY(-2px);
+        }
+
+        /* Job Cards */
+        .job-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(380px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+
+        .job-card {
+            background: white;
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            position: relative;
+            overflow: hidden;
+            transform-style: preserve-3d;
+            perspective: 1000px;
+            border-top: 4px solid var(--primary);
+            cursor: pointer;
+        }
+
+        .job-card:hover {
+            transform: translateY(-10px) rotateX(5deg) scale(1.02);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+        }
+
+        .job-card::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, var(--primary), var(--accent));
+        }
+
+        .urgent-badge {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: var(--warning);
+            color: white;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0% { box-shadow: 0 0 0 0 rgba(255, 159, 28, 0.7); }
+            70% { box-shadow: 0 0 0 10px rgba(255, 159, 28, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(255, 159, 28, 0); }
+        }
+
+        .job-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--dark);
+            margin-bottom: 8px;
+        }
+
+        .job-company {
+            color: var(--secondary);
+            font-weight: 600;
+            font-size: 1.1rem;
+            margin-bottom: 15px;
+        }
+
+        .job-meta {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin: 15px 0;
+        }
+
+        .meta-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: #666;
+            font-size: 0.9rem;
+        }
+
+        .job-salary {
+            color: var(--primary);
+            font-weight: 700;
+            font-size: 1.2rem;
+            margin: 15px 0;
+        }
+
+        .job-description {
+            color: #555;
+            line-height: 1.6;
+            margin: 20px 0;
+            font-size: 0.95rem;
+            display: -webkit-box;
+            -webkit-line-clamp: 3;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+
+        .job-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin: 20px 0;
+        }
+
+        .tag {
+            background: #F0F7FF;
+            color: var(--secondary);
+            padding: 6px 12px;
+            border-radius: 15px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .tag:hover {
+            background: var(--secondary);
+            color: white;
+            transform: translateY(-2px);
+        }
+
+        .job-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 20px;
+            padding-top: 20px;
+            border-top: 2px solid #f0f0f0;
+        }
+
+        .job-date {
+            color: #888;
+            font-size: 0.85rem;
+            font-weight: 500;
+        }
+
+        .apply-btn {
+            background: linear-gradient(135deg, var(--primary) 0%, #ff5a1f 100%);
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 12px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            box-shadow: 0 4px 15px rgba(255, 107, 53, 0.3);
+        }
+
+        .apply-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(255, 107, 53, 0.4);
+        }
+
+        /* Newsletter */
+        .newsletter {
+            background: linear-gradient(135deg, var(--dark) 0%, #252547 100%);
+            color: white;
+            padding: 60px 0;
+            margin-top: 80px;
+            border-radius: 30px;
+            text-align: center;
+        }
+
+        .newsletter h3 {
+            font-size: 2rem;
+            margin-bottom: 15px;
+        }
+
+        .newsletter-form {
+            max-width: 500px;
+            margin: 30px auto 0;
+            display: flex;
+            gap: 10px;
+        }
+
+        .newsletter-input {
+            flex: 1;
+            padding: 15px 20px;
+            border-radius: 50px;
+            border: none;
+            font-size: 1rem;
+        }
+
+        .newsletter-btn {
+            background: var(--accent);
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            border-radius: 50px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .newsletter-btn:hover {
+            background: #00C9A7;
+            transform: translateY(-2px);
+        }
+
+        /* Footer */
+        footer {
+            background: var(--dark);
+            color: white;
+            padding: 60px 0 30px;
+            margin-top: 80px;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+
+        .footer-section h4 {
+            font-size: 1.2rem;
+            margin-bottom: 20px;
+            color: var(--primary);
+        }
+
+        .footer-links {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 10px;
+        }
+
+        .footer-links a {
+            color: #ccc;
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .footer-links a:hover {
+            color: var(--primary);
+        }
+
+        .social-links {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .social-link {
+            width: 40px;
+            height: 40px;
+            background: #2D3748;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+
+        .social-link:hover {
+            background: var(--primary);
+            transform: translateY(-3px);
+        }
+
+        .copyright {
+            text-align: center;
+            padding-top: 30px;
+            border-top: 1px solid #2D3748;
+            color: #999;
+            font-size: 0.9rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 992px) {
+            .header-content {
+                flex-direction: column;
+                gap: 20px;
+            }
+            
+            .search-container {
+                width: 100%;
+            }
+            
+            .hero h2 {
+                font-size: 2.2rem;
+            }
+            
+            .job-cards {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .filters {
+                flex-direction: column;
+            }
+            
+            .hero-stats {
+                flex-direction: column;
+                gap: 20px;
+            }
+            
+            .newsletter-form {
+                flex-direction: column;
+            }
+        }
+
+        /* Animations */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .fade-in {
+            animation: fadeIn 0.6s ease-out;
+        }
+
+        /* Loading */
+        .loader {
+            text-align: center;
+            padding: 50px;
+            font-size: 1.2rem;
+            color: var(--secondary);
+        }
+
+        .loader i {
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container header-content">
+            <a href="#" class="logo">
+                <div class="logo-icon">
+                    <i class="fas fa-briefcase"></i>
+                </div>
+                <div class="logo-text">
+                    <h1>jobs4sho</h1>
+                    <p>Your Gateway to South African Careers</p>
+                </div>
+            </a>
+            <div class="search-container">
+                <i class="fas fa-search search-icon"></i>
+                <input type="text" id="searchInput" class="search-box" placeholder="Search for jobs, companies, or skills...">
+                <button id="searchBtn" class="search-btn">
+                    <i class="fas fa-search"></i> Search Jobs
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <section class="hero">
+        <div class="container">
+            <h2>Find Your Dream Job in South Africa</h2>
+            <p>Discover thousands of opportunities from top companies across all industries. Start your career journey today!</p>
+            <div class="hero-stats">
+                <div class="stat">
+                    <span class="stat-number" id="totalJobs">1,234</span>
+                    <span class="stat-label">Live Jobs</span>
+                </div>
+                <div class="stat">
+                    <span class="stat-number">456</span>
+                    <span class="stat-label">Companies</span>
+                </div>
+                <div class="stat">
+                    <span class="stat-number">89%</span>
+                    <span class="stat-label">Success Rate</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div class="container">
+        <div class="filters">
+            <div class="filter-group">
+                <label for="locationFilter"><i class="fas fa-map-marker-alt"></i> Location</label>
+                <select id="locationFilter" class="filter-select">
+                    <option value="">All Locations</option>
+                    <option value="Johannesburg">Johannesburg</option>
+                    <option value="Cape Town">Cape Town</option>
+                    <option value="Durban">Durban</option>
+                    <option value="Pretoria">Pretoria</option>
+                    <option value="Remote">Remote</option>
+                </select>
+            </div>
+            <div class="filter-group">
+                <label for="categoryFilter"><i class="fas fa-filter"></i> Industry</label>
+                <select id="categoryFilter" class="filter-select">
+                    <option value="">All Industries</option>
+                    <option value="IT">IT & Technology</option>
+                    <option value="Finance">Finance & Banking</option>
+                    <option value="Healthcare">Healthcare</option>
+                    <option value="Engineering">Engineering</option>
+                    <option value="Sales">Sales & Marketing</option>
+                </select>
+            </div>
+            <div class="filter-group">
+                <label for="salaryFilter"><i class="fas fa-money-bill-wave"></i> Salary Range</label>
+                <select id="salaryFilter" class="filter-select">
+                    <option value="">Any Salary</option>
+                    <option value="20-30">R20k - R30k</option>
+                    <option value="30-50">R30k - R50k</option>
+                    <option value="50-80">R50k - R80k</option>
+                    <option value="80+">R80k+</option>
+                </select>
+            </div>
+            <div class="sort-container">
+                <button id="sortLatest" class="sort-btn active">
+                    <i class="fas fa-sort-amount-down"></i> Latest
+                </button>
+                <button id="sortOldest" class="sort-btn">
+                    <i class="fas fa-sort-amount-up"></i> Oldest
+                </button>
+            </div>
+        </div>
+
+        <div class="job-stats">
+            <h3><i class="fas fa-briefcase"></i> Latest Job Opportunities</h3>
+            <div class="job-count">Showing <span id="jobCount">12</span> jobs</div>
+        </div>
+
+        <div class="loader" id="loader">
+            <i class="fas fa-spinner fa-spin"></i> Loading jobs...
+        </div>
+
+        <div class="job-cards" id="jobCards">
+            <!-- Jobs will load here -->
+        </div>
+
+        <section class="newsletter">
+            <div class="container">
+                <h3>Get Job Alerts Daily</h3>
+                <p>Subscribe to receive the latest job opportunities directly in your inbox</p>
+                <div class="newsletter-form">
+                    <input type="email" id="newsletterEmail" class="newsletter-input" placeholder="Enter your email address">
+                    <button id="subscribeBtn" class="newsletter-btn">Subscribe</button>
+                </div>
+            </div>
+        </section>
+
+        <footer>
+            <div class="container">
+                <div class="footer-content">
+                    <div class="footer-section">
+                        <h4>jobs4sho</h4>
+                        <p>South Africa's leading job search platform connecting talent with opportunity since 2023.</p>
+                        <div class="social-links">
+                            <a href="#" class="social-link"><i class="fab fa-facebook-f"></i></a>
+                            <a href="#" class="social-link"><i class="fab fa-twitter"></i></a>
+                            <a href="#" class="social-link"><i class="fab fa-linkedin-in"></i></a>
+                            <a href="#" class="social-link"><i class="fab fa-instagram"></i></a>
+                        </div>
+                    </div>
+                    <div class="footer-section">
+                        <h4>Quick Links</h4>
+                        <ul class="footer-links">
+                            <li><a href="#"><i class="fas fa-chevron-right"></i> Browse Jobs</a></li>
+                            <li><a href="#"><i class="fas fa-chevron-right"></i> Post a Job</a></li>
+                            <li><a href="#"><i class="fas fa-chevron-right"></i> Career Advice</a></li>
+                            <li><a href="#"><i class="fas fa-chevron-right"></i> Companies</a></li>
+                        </ul>
+                    </div>
+                    <div class="footer-section">
+                        <h4>Resources</h4>
+                        <ul class="footer-links">
+                            <li><a href="#"><i class="fas fa-chevron-right"></i> Resume Builder</a></li>
+                            <li><a href="#"><i class="fas fa-chevron-right"></i> Interview Tips</a></li>
+                            <li><a href="#"><i class="fas fa-chevron-right"></i> Salary Calculator</a></li>
+                            <li><a href="#"><i class="fas fa-chevron-right"></i> Blog</a></li>
+                        </ul>
+                    </div>
+                    <div class="footer-section">
+                        <h4>Contact</h4>
+                        <ul class="footer-links">
+                            <li><i class="fas fa-envelope"></i> hello@jobs4sho.co.za</li>
+                            <li><i class="fas fa-phone"></i> +27 11 234 5678</li>
+                            <li><i class="fas fa-map-marker-alt"></i> Johannesburg, SA</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="copyright">
+                    <p>&copy; 2023 jobs4sho. All rights reserved. | Designed with <i class="fas fa-heart" style="color: var(--primary);"></i> for South African job seekers</p>
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    <script>
+        // Enhanced job data
+        const jobsData = [
+            {
+                id: 1,
+                title: "Senior Full Stack Developer",
+                company: "Takealot",
+                location: "Cape Town",
+                salary: "R85,000 - R120,000",
+                type: "Full-time",
+                category: "IT",
+                description: "Join South Africa's leading e-commerce platform. Work on scalable systems handling millions of daily transactions using modern technologies.",
+                tags: ["JavaScript", "React", "Node.js", "AWS", "Microservices"],
+                date: "2023-10-20",
+                urgent: true,
+                remote: false
+            },
+            {
+                id: 2,
+                title: "Financial Analyst Manager",
+                company: "Standard Bank",
+                location: "Johannesburg",
+                salary: "R95,000 - R130,000",
+                type: "Full-time",
+                category: "Finance",
+                description: "Lead financial analysis team for corporate banking division. Requires 5+ years experience in financial modeling and team management.",
+                tags: ["Financial Modeling", "Team Leadership", "Excel", "Reporting"],
+                date: "2023-10-19",
+                urgent: false,
+                remote: false
+            },
+            {
+                id: 3,
+                title: "Senior Registered Nurse",
+                company: "Netcare",
+                location: "Durban",
+                salary: "R45,000 - R60,000",
+                type: "Full-time",
+                category: "Healthcare",
+                description: "ICU specialist position in top private hospital. Requires critical care certification and 3+ years ICU experience.",
+                tags: ["ICU", "Critical Care", "Nursing", "Healthcare"],
+                date: "2023-10-19",
+                urgent: true,
+                remote: false
+            },
+            {
+                id: 4,
+                title: "Remote Frontend Engineer",
+                company: "Yoco",
+                location: "Remote",
+                salary: "R80,000 - R110,000",
+                type: "Remote",
+                category: "IT",
+                description: "Build beautiful fintech interfaces for small businesses. Full remote position with flexible hours.",
+                tags: ["React", "TypeScript", "Tailwind", "Fintech"],
+                date: "2023-10-18",
+                urgent: false,
+                remote: true
+            },
+            {
+                id: 5,
+                title: "Sales Director",
+                company: "Nestlé",
+                location: "Johannesburg",
+                salary: "R120,000 - R180,000",
+                type: "Full-time",
+                category: "Sales",
+                description: "Lead national sales strategy for FMCG giant. Manage team of 50+ and drive market expansion.",
+                tags: ["Sales Strategy", "Team Management", "FMCG", "Leadership"],
+                date: "2023-10-18",
+                urgent: false,
+                remote: false
+            },
+            {
+                id: 6,
+                title: "Data Scientist",
+                company: "Amazon Web Services",
+                location: "Cape Town",
+                salary: "R110,000 - R150,000",
+                type: "Full-time",
+                category: "IT",
+                description: "Work with petabyte-scale datasets to build machine learning models for cloud optimization.",
+                tags: ["Python", "Machine Learning", "AWS", "Big Data"],
+                date: "2023-10-17",
+                urgent: true,
+                remote: false
+            },
+            {
+                id: 7,
+                title: "Civil Engineering Project Manager",
+                company: "Aurecon",
+                location: "Pretoria",
+                salary: "R90,000 - R130,000",
+                type: "Full-time",
+                category: "Engineering",
+                description: "Manage major infrastructure projects. Professional registration (Pr.Eng) required with 8+ years experience.",
+                tags: ["Project Management", "Civil Engineering", "Infrastructure"],
+                date: "2023-10-17",
+                urgent: false,
+                remote: false
+            },
+            {
+                id: 8,
+                title: "Digital Marketing Manager",
+                company: "Woolworths",
+                location: "Cape Town",
+                salary: "R65,000 - R90,000",
+                type: "Full-time",
+                category: "Sales",
+                description: "Lead digital transformation of retail marketing. Focus on e-commerce and customer engagement strategies.",
+                tags: ["Digital Marketing", "E-commerce", "Strategy", "Social Media"],
+                date: "2023-10-16",
+                urgent: false,
+                remote: false
+            },
+            {
+                id: 9,
+                title: "DevOps Engineer",
+                company: "MTN",
+                location: "Johannesburg",
+                salary: "R95,000 - R130,000",
+                type: "Full-time",
+                category: "IT",
+                description: "Build and maintain cloud infrastructure for telecommunications giant. CI/CD pipeline optimization.",
+                tags: ["DevOps", "Kubernetes", "AWS", "Terraform"],
+                date: "2023-10-16",
+                urgent: true,
+                remote: false
+            },
+            {
+                id: 10,
+                title: "Senior Financial Advisor",
+                company: "Sanlam",
+                location: "Cape Town",
+                salary: "R60,000 + Commission",
+                type: "Full-time",
+                category: "Finance",
+                description: "Provide comprehensive financial planning services to high-net-worth individuals. CFP certification preferred.",
+                tags: ["Financial Planning", "Wealth Management", "CFP", "Investments"],
+                date: "2023-10-15",
+                urgent: false,
+                remote: false
+            },
+            {
+                id: 11,
+                title: "UX/UI Designer",
+                company: "Discovery Health",
+                location: "Remote",
+                salary: "R70,000 - R95,000",
+                type: "Remote",
+                category: "IT",
+                description: "Design user experiences for healthcare digital products. Must have portfolio showing mobile design work.",
+                tags: ["UX Design", "UI Design", "Figma", "Healthcare"],
+                date: "2023-10-15",
+                urgent: false,
+                remote: true
+            },
+            {
+                id: 12,
+                title: "Operations Manager",
+                company: "BP South Africa",
+                location: "Durban",
+                salary: "R85,000 - R115,000",
+                type: "Full-time",
+                category: "Engineering",
+                description: "Manage refinery operations with focus on safety and efficiency. Engineering degree with 5+ years operations experience.",
+                tags: ["Operations", "Safety", "Refinery", "Management"],
+                date: "2023-10-14",
+                urgent: false,
+                remote: false
+            }
+        ];
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', () => {
+            displayJobs(jobsData);
+            setupEventListeners();
+            updateJobStats();
+        });
+
+        function setupEventListeners() {
+            // Search
+            document.getElementById('searchBtn').addEventListener('click', filterJobs);
+            document.getElementById('searchInput').addEventListener('keyup', (e) => {
+                if (e.key === 'Enter') filterJobs();
+            });
+
+            // Filters
+            document.getElementById('locationFilter').addEventListener('change', filterJobs);
+            document.getElementById('categoryFilter').addEventListener('change', filterJobs);
+            document.getElementById('salaryFilter').addEventListener('change', filterJobs);
+
+            // Sorting
+            document.getElementById('sortLatest').addEventListener('click', () => {
+                document.getElementById('sortLatest').classList.add('active');
+                document.getElementById('sortOldest').classList.remove('active');
+                filterJobs();
+            });
+
+            document.getElementById('sortOldest').addEventListener('click', () => {
+                document.getElementById('sortOldest').classList.add('active');
+                document.getElementById('sortLatest').classList.remove('active');
+                filterJobs();
+            });
+
+            // Newsletter
+            document.getElementById('subscribeBtn').addEventListener('click', subscribeNewsletter);
+        }
+
+        function filterJobs() {
+            const searchTerm = document.getElementById('searchInput').value.toLowerCase();
+            const location = document.getElementById('locationFilter').value;
+            const category = document.getElementById('categoryFilter').value;
+            const salary = document.getElementById('salaryFilter').value;
+            const sortLatest = document.getElementById('sortLatest').classList.contains('active');
+
+            let filtered = jobsData.filter(job => {
+                // Search
+                if (searchTerm && !(
+                    job.title.toLowerCase().includes(searchTerm) ||
+                    job.company.toLowerCase().includes(searchTerm) ||
+                    job.description.toLowerCase().includes(searchTerm) ||
+                    job.tags.some(tag => tag.toLowerCase().includes(searchTerm))
+                )) return false;
+
+                // Location
+                if (location && job.location !== location) {
+                    if (location === 'Remote' && !job.remote) return false;
+                    if (location !== 'Remote' && job.location !== location) return false;
+                }
+
+                // Category
+                if (category && job.category !== category) return false;
+
+                // Salary (simplified)
+                if (salary) {
+                    const [min, max] = salary.split('-');
+                    const jobSalary = parseInt(job.salary.split('-')[0].replace('R', '').replace(',', ''));
+                    
+                    if (max === '+') {
+                        if (jobSalary < parseInt(min) * 1000) return false;
+                    } else {
+                        if (jobSalary < parseInt(min) * 1000 || jobSalary > parseInt(max) * 1000) return false;
+                    }
+                }
+
+                return true;
+            });
+
+            // Sort
+            filtered.sort((a, b) => {
+                const dateA = new Date(a.date);
+                const dateB = new Date(b.date);
+                return sortLatest ? dateB - dateA : dateA - dateB;
+            });
+
+            displayJobs(filtered);
+        }
+
+        function displayJobs(jobs) {
+            const container = document.getElementById('jobCards');
+            container.innerHTML = '';
+
+            if (jobs.length === 0) {
+                container.innerHTML = `
+                    <div style="text-align
